@@ -56,6 +56,38 @@ button {
   white-space: nowrap;
 }
 
+.visit-entry {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.visit-entry-primary,
+.visit-entry-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.visit-entry-primary {
+  padding: 10px 18px;
+  border-radius: 6px;
+  color: var(--white);
+  background: var(--ink);
+  text-decoration: none;
+}
+
+.visit-entry-primary:hover {
+  background: #15516c;
+}
+
+.visit-entry-secondary {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
 .expo-hero {
   position: relative;
   min-height: min(760px, 76vh);

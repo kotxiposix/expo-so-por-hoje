@@ -1,0 +1,126 @@
+:root {
+  --ink: #17343b;
+  --paper: #f5f7f4;
+  --muted: #50636a;
+  --line: #d3ddd9;
+  --accent: #15655d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.visit-header,
+.visit-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  padding-block: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.visit-header { border-bottom: 1px solid var(--line); }
+.visit-footer { margin-top: 32px; border-top: 1px solid var(--line); }
+.visit-header a, .visit-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.visit-intro { margin-block: 30px 24px; }
+.visit-intro p { margin: 10px 0 0; color: var(--muted); line-height: 1.5; }
+.visit-intro .visit-edition { color: var(--accent); font-size: 14px; font-weight: 700; }
+.visit-intro h1 { max-width: 26ch; margin: 8px 0 0; font: 700 42px/1.1 Georgia, serif; overflow-wrap: anywhere; }
+
+.visit-work { margin: 0 0 24px; }
+.visit-art {
+  display: grid;
+  place-items: center;
+  height: min(58svh, 620px);
+  min-height: 280px;
+  padding: 12px;
+  background: #202724;
+}
+.visit-art img, .visit-lightbox img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.visit-caption { min-height: 84px; padding-block: 10px; }
+.visit-caption h2 { margin: 0; font: 700 25px/1.2 Georgia, serif; }
+.visit-caption p { margin: 4px 0 0; color: var(--muted); line-height: 1.4; }
+
+.visit-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 118px) minmax(0, 118px) 1fr;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.visit-controls p { margin: 0; justify-self: end; color: var(--muted); font-size: 14px; }
+.visit-controls label { grid-column: 1 / -1; min-width: 0; }
+.visit-controls button,
+.visit-controls select,
+.visit-lightbox button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+}
+.visit-controls button, .visit-lightbox button { cursor: pointer; }
+.visit-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-inline: 6px;
+  white-space: nowrap;
+}
+.visit-controls button[aria-disabled="true"] { color: var(--muted); background: var(--paper); cursor: default; }
+.visit-controls button:not([aria-disabled="true"]):hover { border-color: var(--accent); }
+.visit-controls select { width: min(100%, 320px); }
+
+.visit-lightbox {
+  width: min(96%, 1150px);
+  max-width: none;
+  max-height: none;
+  padding: 12px;
+  border: 0;
+  background: #202724;
+}
+.visit-lightbox::backdrop { background: rgb(15 22 20 / 88%); }
+.visit-lightbox form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.visit-lightbox button { min-width: 44px; font-size: 22px; line-height: 1; }
+.visit-lightbox img { height: min(72svh, 780px); }
+body:has(.visit-lightbox[open]) { overflow: hidden; }
+
+.visit-teaser { margin: 0; }
+.visit-teaser img { display: block; width: 100%; max-height: 70svh; object-fit: contain; background: #202724; }
+.visit-teaser figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.visit-description { max-width: 63ch; margin-top: 24px; line-height: 1.6; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  body { padding-inline: 16px; }
+  .visit-intro h1 { font-size: 32px; }
+  .visit-art { height: min(46svh, 380px); min-height: 220px; padding: 6px; }
+  .visit-controls { grid-template-columns: minmax(0, 105px) minmax(0, 105px) 1fr; gap: 6px; }
+}
