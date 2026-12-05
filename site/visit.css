@@ -108,6 +108,9 @@ body:has(.visit-lightbox[open]) { overflow: hidden; }
 .visit-teaser img { display: block; width: 100%; height: auto; max-height: 78svh; object-fit: contain; background: #202724; }
 .visit-teaser figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
 .visit-description { max-width: 63ch; margin-top: 24px; line-height: 1.6; }
+.visit-description summary { cursor: pointer; font-weight: 700; }
+.visit-program { list-style: none; padding: 0; }
+.visit-program li { padding-block: 10px; border-bottom: 1px solid var(--line); }
 
 .visually-hidden {
   position: absolute;
